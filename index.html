@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jairon Herrera — Analyste systèmes d'information · Développeur .NET</title>
+<meta name="description" content="Analyste systèmes d'information et développeur .NET à Rivière-du-Loup, Québec. Connaissance terrain des opérations logistiques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --bg-alt:#f6f7f6; --text:#1b1f1d; --muted:#5b6560; --line:#e3e7e4;
+    --accent:#1f6f4a; --accent-soft:#e8f2ec; --max:980px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .nav-name{font-weight:600;color:var(--text)}
+  .nav-links{display:flex;gap:22px;font-size:14px}
+  .nav-links a{color:var(--muted)}
+  .nav-links a:hover{color:var(--text);text-decoration:none}
+  .langs{display:flex;gap:2px;margin-left:18px}
+  .langs button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--muted);padding:3px 9px;cursor:pointer}
+  .langs button:first-child{border-radius:6px 0 0 6px}
+  .langs button:last-child{border-radius:0 6px 6px 0}
+  .langs button.active{background:var(--text);border-color:var(--text);color:#fff}
+  .nav-right{display:flex;align-items:center}
+
+  .hero{padding-top:72px;padding-bottom:56px}
+  .hero h1{font-size:clamp(2rem,4.5vw,2.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+  .hero .title{font-size:1.15rem;color:var(--accent);font-weight:600;margin-top:10px}
+  .hero p.lead{margin-top:20px;max-width:62ch;color:var(--muted);font-size:1.05rem}
+  .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--muted)}
+  .facts span b{color:var(--text);font-weight:500}
+  .actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:500;border:1px solid var(--line);color:var(--text)}
+  .btn:hover{text-decoration:none;border-color:var(--muted)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#185a3c}
+
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  section.alt{background:var(--bg-alt)}
+  h2{font-size:1.5rem;font-weight:700;letter-spacing:-.01em;margin-bottom:28px}
+  h3{font-size:1.2rem;font-weight:600}
+
+  .project{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:24px}
+  .p-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+  .badge{font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
+  .p-sub{color:var(--muted);margin-top:6px}
+  .shot{margin-top:20px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#111}
+  .shot img{display:block;width:100%;height:auto}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+  .cols h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px;font-weight:600}
+  ul.list{padding-left:18px}
+  ul.list li{margin-bottom:6px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+  .tag{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--muted)}
+  .decisions{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+  .decisions dt{font-weight:600;margin-top:12px}
+  .decisions dd{color:var(--muted);margin-top:2px;max-width:72ch}
+  .p-links{margin-top:20px;display:flex;flex-wrap:wrap;gap:18px;font-size:14px;font-weight:500}
+  .note{font-size:13.5px;color:var(--muted)}
+
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media (max-width:720px){.grid2{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px}
+  .card h4{font-size:.95rem;font-weight:600;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:14.5px}
+
+  .timeline .item{display:grid;grid-template-columns:160px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .timeline .item:last-child{border-bottom:0}
+  .timeline .when{color:var(--muted);font-size:14px}
+  .timeline .what b{display:block}
+  .timeline .what span{color:var(--muted);font-size:14.5px}
+
+  .certs li{list-style:none;padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+  .certs li:last-child{border-bottom:0}
+  .certs .st{color:var(--muted);font-size:14px;white-space:nowrap}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer .links{display:flex;gap:18px}
+
+  @media (max-width:720px){
+    .nav-links{display:none}
+    .cols{grid-template-columns:1fr}
+    .timeline .item{grid-template-columns:1fr;gap:2px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="nav-name" href="#top">Jairon Herrera</a>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="#projets" data-i="nav.projects">Projets</a>
+        <a href="#competences" data-i="nav.skills">Compétences</a>
+        <a href="#parcours" data-i="nav.path">Parcours</a>
+        <a href="#contact" data-i="nav.contact">Contact</a>
+      </nav>
+      <div class="langs" role="group" aria-label="Langue">
+        <button data-lang="fr" class="active">FR</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="es">ES</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>Jairon Herrera</h1>
+    <div class="title" data-i="hero.title">Analyste systèmes d'information · Développeur .NET</div>
+    <p class="lead" data-i="hero.lead">Je conçois des applications qui répondent à des problèmes opérationnels concrets. Depuis 2022, je travaille dans les opérations logistiques au Québec (réception, entreposage, cour et livraison), ce qui me permet de comprendre un processus avant de l'informatiser.</p>
+    <div class="facts">
+      <span><b data-i="facts.loc">Saint-Antonin (Rivière-du-Loup), Québec</b></span>
+      <span><b data-i="facts.permit">Permis de travail ouvert</b></span>
+      <span><b data-i="facts.langs">Français · Español · English</b></span>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="#projets" data-i="hero.cta">Voir les projets</a>
+      <a class="btn" href="https://github.com/jairon-eng" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/jherreram" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+
+  <section id="projets">
+    <div class="wrap">
+      <h2 data-i="proj.title">Projets</h2>
+
+      <article class="project">
+        <div class="p-head">
+          <h3>QuaiTrack</h3>
+          <span class="badge" data-i="quai.badge">En ligne · démo publique</span>
+        </div>
+        <p class="p-sub" data-i="quai.sub">Plateforme web de coordination des quais et de la cour en temps réel.</p>
+
+        <div class="shot">
+          <img src="https://raw.githubusercontent.com/jairon-eng/quaitrack-public/main/docs/coord-dash.png" alt="Tableau de bord coordinateur de QuaiTrack : grille de 20 portes en deux zones" loading="lazy" onerror="this.parentElement.style.display='none'">
+        </div>
+
+        <div class="cols">
+          <div>
+            <h4 data-i="common.problem">Contexte</h4>
+            <p data-i="quai.problem">Dans un entrepôt, l'affectation des portes, les déplacements de remorques et les besoins en diesel se coordonnaient par radio et sur papier. L'information arrivait en retard et il n'y avait aucun historique fiable.</p>
+          </div>
+          <div>
+            <h4 data-i="common.work">Ce que j'ai fait</h4>
+            <ul class="list" data-i="quai.work">
+              <li>Analyse des besoins par rôle : coordinateur, shunter, administrateur</li>
+              <li>Modélisation des données : portes, remorques, cour, tâches, relève de quart</li>
+              <li>API ASP.NET Core 8 et mises à jour en temps réel avec SignalR</li>
+              <li>Application React installable (PWA) avec file d'attente hors ligne</li>
+              <li>Rapports PDF et Excel, journal d'activité</li>
+            </ul>
+          </div>
+        </div>
+
+        <dl class="decisions">
+          <dt data-i="quai.q1">Pourquoi SignalR plutôt que du polling ?</dt>
+          <dd data-i="quai.a1">Avec 20 portes et plusieurs shunters actifs, interroger le serveur toutes les quelques secondes gaspille des ressources et retarde les alertes. Le serveur pousse chaque changement dès qu'il est enregistré.</dd>
+          <dt data-i="quai.q2">Pourquoi PostgreSQL ?</dt>
+          <dd data-i="quai.a2">Les portes, remorques et tâches sont fortement reliées. Une base relationnelle garantit l'intégrité de ces liens et permet des requêtes fiables pour les rapports.</dd>
+          <dt data-i="quai.q3">Comment l'authentification fonctionne-t-elle ?</dt>
+          <dd data-i="quai.a3">Jetons JWT de courte durée, validés sans consulter la base, et jetons de rafraîchissement enregistrés en base pour pouvoir les révoquer. Les mots de passe sont hachés avec BCrypt et l'accès est contrôlé par rôle.</dd>
+        </dl>
+
+        <div class="tags">
+          <span class="tag">C# · ASP.NET Core 8</span><span class="tag">Entity Framework Core</span><span class="tag">SignalR</span>
+          <span class="tag">PostgreSQL</span><span class="tag">React · TypeScript</span><span class="tag">PWA</span><span class="tag">JWT</span>
+        </div>
+        <div class="p-links">
+          <a href="https://quaitrack.vercel.app" target="_blank" rel="noopener" data-i="quai.demo">Démo en ligne →</a>
+          <a href="https://github.com/jairon-eng/quaitrack-public" target="_blank" rel="noopener" data-i="quai.code">Code source →</a>
+        </div>
+        <p class="note" data-i="quai.note" style="margin-top:8px">Identifiants de démonstration dans le README du dépôt.</p>
+      </article>
+
+      <article class="project">
+        <div class="p-head">
+          <h3>MichePulse</h3>
+          <span class="badge" data-i="miche.badge">Utilisée quotidiennement</span>
+        </div>
+        <p class="p-sub" data-i="miche.sub">Plateforme d'étude pour la préparation d'examens médicaux.</p>
+
+        <div class="cols">
+          <div>
+            <h4 data-i="common.problem">Contexte</h4>
+            <p data-i="miche.problem">Une médecin préparait ses examens avec des fichiers Excel, des documents Word et des banques de questions séparés. Il était difficile de savoir quels sujets revoir et quand.</p>
+          </div>
+          <div>
+            <h4 data-i="common.work">Ce que j'ai fait</h4>
+            <ul class="list" data-i="miche.work">
+              <li>Importateur qui analyse le texte d'une banque de questions et le structure (plus de 200 cas réels migrés)</li>
+              <li>Règles automatiques dans PostgreSQL : la priorité de chaque sujet se calcule seule</li>
+              <li>Sécurité par ligne (RLS) et rôles administrateur / utilisateur</li>
+              <li>Répétition espacée et rappels par notifications push</li>
+              <li>Interface en français, anglais et espagnol</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">React · Vite</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">Edge Functions</span><span class="tag">PWA</span>
+        </div>
+        <p class="note" data-i="miche.note" style="margin-top:16px">Code privé (contient des données personnelles), disponible sur demande.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="competences" class="alt">
+    <div class="wrap">
+      <h2 data-i="skills.title">Compétences</h2>
+      <div class="grid2">
+        <div class="card"><h4 data-i="skills.a.t">Analyse</h4><p data-i="skills.a.d">Cueillette et reformulation des besoins, spécifications fonctionnelles, diagrammes de flux et d'architecture, documentation pour le transfert de connaissances.</p></div>
+        <div class="card"><h4 data-i="skills.b.t">Développement</h4><p>C#, .NET 8, ASP.NET Core, Entity Framework Core, SignalR, API REST, React, TypeScript</p></div>
+        <div class="card"><h4 data-i="skills.c.t">Données</h4><p data-i="skills.c.d">PostgreSQL, SQL Server, SQLite, modélisation, importation et migration de données.</p></div>
+        <div class="card"><h4 data-i="skills.d.t">Outils et déploiement</h4><p data-i="skills.d.d">Git, GitHub Actions, Docker, Vercel, Render, Supabase. Assistants IA (Claude, Codex) pour accélérer le développement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <div class="wrap">
+      <h2 data-i="path.title">Parcours</h2>
+      <div class="timeline">
+        <div class="item">
+          <div class="when" data-i="path.1.when">2022 – aujourd'hui</div>
+          <div class="what"><b data-i="path.1.t">Transport RDL — Opérations logistiques</b><span data-i="path.1.d">Réception, entreposage, déplacement de remorques dans la cour et livraisons. Vision complète de la chaîne opérationnelle, en français au quotidien.</span></div>
+        </div>
+        <div class="item">
+          <div class="when">2016 – 2021</div>
+          <div class="what"><b data-i="path.2.t">Universidad Mariano Gálvez de Guatemala</b><span data-i="path.2.d">Génie des systèmes informatiques : cursus universitaire complété (50 cours), diplôme non délivré.</span></div>
+        </div>
+      </div>
+
+      <h2 data-i="certs.title" style="margin-top:44px">Certifications</h2>
+      <ul class="certs">
+        <li><span>Microsoft — Foundational C# (freeCodeCamp)</span><span class="st" data-i="certs.done">Obtenue</span></li>
+        <li><span data-i="certs.ey">EY Guatemala — Programme en développement logiciel</span><span class="st" data-i="certs.done2">Obtenue</span></li>
+        <li><span>Scrum Fundamentals</span><span class="st" data-i="certs.done3">Obtenue</span></li>
+        <li><span>Microsoft Azure Fundamentals (AZ-900)</span><span class="st" data-i="certs.prep">En préparation</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <span data-i="foot.text">Jairon Herrera · Saint-Antonin, Québec</span>
+    <span class="links">
+      <a href="mailto:jairo2198herrera@gmail.com">jairo2198herrera@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jherreram" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/jairon-eng" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+const T = {
+  en: {
+    "nav.projects":"Projects","nav.skills":"Skills","nav.path":"Background","nav.contact":"Contact",
+    "hero.title":"Information Systems Analyst · .NET Developer",
+    "hero.lead":"I build applications that solve concrete operational problems. Since 2022 I have worked in logistics operations in Québec (receiving, warehousing, yard and delivery), which lets me understand a process before turning it into software.",
+    "facts.loc":"Saint-Antonin (Rivière-du-Loup), Québec","facts.permit":"Open work permit","facts.langs":"Français · Español · English",
+    "hero.cta":"View projects","proj.title":"Projects",
+    "quai.badge":"Live · public demo","quai.sub":"Real-time web platform for dock and yard coordination.",
+    "common.problem":"Context","common.work":"What I did",
+    "quai.problem":"In a warehouse, door assignments, trailer moves and diesel requests were coordinated by radio and on paper. Information arrived late and there was no reliable history.",
+    "quai.work":"<li>Needs analysis by role: coordinator, shunter, administrator</li><li>Data model: doors, trailers, yard, tasks, shift handover</li><li>ASP.NET Core 8 API with real-time updates through SignalR</li><li>Installable React app (PWA) with an offline queue</li><li>PDF and Excel reports, activity log</li>",
+    "quai.q1":"Why SignalR instead of polling?","quai.a1":"With 20 doors and several active shunters, asking the server every few seconds wastes resources and delays alerts. The server pushes each change as soon as it is saved.",
+    "quai.q2":"Why PostgreSQL?","quai.a2":"Doors, trailers and tasks are tightly related. A relational database guarantees the integrity of those links and supports reliable reporting queries.",
+    "quai.q3":"How does authentication work?","quai.a3":"Short-lived JWT access tokens validated without a database lookup, and refresh tokens stored in the database so they can be revoked. Passwords are hashed with BCrypt and access is role-based.",
+    "quai.demo":"Live demo →","quai.code":"Source code →","quai.note":"Demo credentials are in the repository README.",
+    "miche.badge":"Used daily","miche.sub":"Study platform for medical licensing exam preparation.",
+    "miche.problem":"A physician was preparing her exams with separate Excel files, Word documents and question banks. It was hard to know which topics to review and when.",
+    "miche.work":"<li>Importer that parses question-bank text and structures it (200+ real cases migrated)</li><li>Automatic rules in PostgreSQL: each topic's priority is computed on its own</li><li>Row-level security (RLS) and admin / user roles</li><li>Spaced repetition and push-notification reminders</li><li>Interface in French, English and Spanish</li>",
+    "miche.note":"Private code (contains personal data), available on request.",
+    "skills.title":"Skills","skills.a.t":"Analysis","skills.a.d":"Gathering and restating requirements, functional specifications, flow and architecture diagrams, documentation for knowledge transfer.",
+    "skills.b.t":"Development","skills.c.t":"Data","skills.c.d":"PostgreSQL, SQL Server, SQLite, data modelling, data import and migration.",
+    "skills.d.t":"Tools and deployment","skills.d.d":"Git, GitHub Actions, Docker, Vercel, Render, Supabase. AI assistants (Claude, Codex) to speed up development.",
+    "path.title":"Background","path.1.when":"2022 – present","path.1.t":"Transport RDL — Logistics operations",
+    "path.1.d":"Receiving, warehousing, yard trailer moves and deliveries. A full view of the operational chain, working in French every day.",
+    "path.2.t":"Universidad Mariano Gálvez de Guatemala","path.2.d":"Computer Systems Engineering: full program of study completed (50 courses), degree not conferred.",
+    "certs.title":"Certifications","certs.done":"Completed","certs.done2":"Completed","certs.done3":"Completed","certs.prep":"In preparation",
+    "certs.ey":"EY Guatemala — Software development program","foot.text":"Jairon Herrera · Saint-Antonin, Québec"
+  },
+  es: {
+    "nav.projects":"Proyectos","nav.skills":"Competencias","nav.path":"Trayectoria","nav.contact":"Contacto",
+    "hero.title":"Analista de sistemas de información · Desarrollador .NET",
+    "hero.lead":"Diseño aplicaciones que resuelven problemas operativos concretos. Desde 2022 trabajo en operaciones logísticas en Quebec (recepción, almacenaje, patio y entregas), lo que me permite entender un proceso antes de llevarlo al software.",
+    "facts.loc":"Saint-Antonin (Rivière-du-Loup), Quebec","facts.permit":"Permiso de trabajo abierto","facts.langs":"Français · Español · English",
+    "hero.cta":"Ver proyectos","proj.title":"Proyectos",
+    "quai.badge":"En línea · demo pública","quai.sub":"Plataforma web de coordinación de muelles y patio en tiempo real.",
+    "common.problem":"Contexto","common.work":"Lo que hice",
+    "quai.problem":"En un almacén, la asignación de puertas, los movimientos de remolques y las solicitudes de diésel se coordinaban por radio y en papel. La información llegaba tarde y no había un historial confiable.",
+    "quai.work":"<li>Análisis de necesidades por rol: coordinador, shunter, administrador</li><li>Modelo de datos: puertas, remolques, patio, tareas, relevo de turno</li><li>API en ASP.NET Core 8 con actualizaciones en tiempo real mediante SignalR</li><li>App React instalable (PWA) con cola sin conexión</li><li>Reportes en PDF y Excel, registro de actividad</li>",
+    "quai.q1":"¿Por qué SignalR y no polling?","quai.a1":"Con 20 puertas y varios shunters activos, consultar al servidor cada pocos segundos desperdicia recursos y retrasa las alertas. El servidor envía cada cambio en cuanto se guarda.",
+    "quai.q2":"¿Por qué PostgreSQL?","quai.a2":"Puertas, remolques y tareas están muy relacionados. Una base relacional garantiza la integridad de esas relaciones y permite consultas confiables para los reportes.",
+    "quai.q3":"¿Cómo funciona la autenticación?","quai.a3":"Tokens JWT de corta duración que se validan sin consultar la base, y tokens de actualización guardados en la base para poder revocarlos. Las contraseñas se cifran con BCrypt y el acceso se controla por rol.",
+    "quai.demo":"Demo en línea →","quai.code":"Código fuente →","quai.note":"Los usuarios de demostración están en el README del repositorio.",
+    "miche.badge":"Uso diario","miche.sub":"Plataforma de estudio para la preparación de exámenes médicos.",
+    "miche.problem":"Una médica preparaba sus exámenes con archivos de Excel, documentos de Word y bancos de preguntas por separado. Era difícil saber qué temas repasar y cuándo.",
+    "miche.work":"<li>Importador que analiza el texto de un banco de preguntas y lo estructura (más de 200 casos reales migrados)</li><li>Reglas automáticas en PostgreSQL: la prioridad de cada tema se calcula sola</li><li>Seguridad por fila (RLS) y roles de administrador / usuario</li><li>Repetición espaciada y recordatorios por notificaciones push</li><li>Interfaz en francés, inglés y español</li>",
+    "miche.note":"Código privado (contiene datos personales), disponible a solicitud.",
+    "skills.title":"Competencias","skills.a.t":"Análisis","skills.a.d":"Levantamiento y reformulación de requisitos, especificaciones funcionales, diagramas de flujo y de arquitectura, documentación para la transferencia de conocimiento.",
+    "skills.b.t":"Desarrollo","skills.c.t":"Datos","skills.c.d":"PostgreSQL, SQL Server, SQLite, modelado, importación y migración de datos.",
+    "skills.d.t":"Herramientas y despliegue","skills.d.d":"Git, GitHub Actions, Docker, Vercel, Render, Supabase. Asistentes de IA (Claude, Codex) para acelerar el desarrollo.",
+    "path.title":"Trayectoria","path.1.when":"2022 – actualidad","path.1.t":"Transport RDL — Operaciones logísticas",
+    "path.1.d":"Recepción, almacenaje, movimiento de remolques en el patio y entregas. Visión completa de la cadena operativa, trabajando en francés a diario.",
+    "path.2.t":"Universidad Mariano Gálvez de Guatemala","path.2.d":"Ingeniería en Sistemas: pensum completo (50 cursos), título no emitido.",
+    "certs.title":"Certificaciones","certs.done":"Obtenida","certs.done2":"Obtenida","certs.done3":"Obtenida","certs.prep":"En preparación",
+    "certs.ey":"EY Guatemala — Programa de desarrollo de software","foot.text":"Jairon Herrera · Saint-Antonin, Quebec"
+  }
+};
+const nodes = document.querySelectorAll('[data-i]');
+T.fr = {};
+nodes.forEach(el => { T.fr[el.dataset.i] = el.innerHTML; });
+
+function setLang(lang){
+  nodes.forEach(el => { const v = T[lang][el.dataset.i]; if (v) el.innerHTML = v; });
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+}
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved = null;
+try { saved = localStorage.getItem('lang'); } catch (e) {}
+const fromUrl = new URLSearchParams(location.search).get('lang');
+const initial = [fromUrl, saved].find(l => l && T[l]);
+if (initial && initial !== 'fr') setLang(initial);
+</script>
+</body>
+</html>
