@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jairon Herrera — Analyste systèmes · Support applicatif et ERP</title>
-<meta name="description" content="Analyste systèmes, support applicatif et ERP. Connaissance terrain des opérations logistiques, trilingue français, espagnol et anglais.">
+<title>Jairon Herrera — Développeur logiciel junior · Support applicatif</title>
+<meta name="description" content="Développeur logiciel junior (C# / .NET, React, SQL, API REST) et support applicatif. Connaissance terrain des opérations logistiques, trilingue français, espagnol et anglais.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -119,8 +119,8 @@
 <main id="top">
   <div class="wrap hero">
     <h1>Jairon Herrera</h1>
-    <div class="title" data-i="hero.title">Analyste systèmes · Support applicatif et ERP</div>
-    <p class="lead" data-i="hero.lead">Je comprends un processus avant de choisir l'outil. Depuis 2022, je travaille dans les opérations logistiques au Québec (réception, entreposage, cour et livraison). J'analyse les besoins des utilisateurs, je structure les données et je mets en place des systèmes qui rendent l'information fiable et traçable.</p>
+    <div class="title" data-i="hero.title">Développeur logiciel junior · Support applicatif</div>
+    <p class="lead" data-i="hero.lead">Je conçois et je développe des applications en C# / .NET, React et SQL, et je règle les problèmes quand elles sont en production. Depuis 2022, je travaille dans les opérations logistiques au Québec : je comprends le processus avant d'écrire le code.</p>
     <div class="facts">
       <span><b data-i="facts.loc">Saint-Antonin (Rivière-du-Loup), Québec</b></span>
       <span><b data-i="facts.permit">Permis de travail ouvert</b></span>
@@ -167,11 +167,11 @@
 
         <dl class="decisions">
           <dt data-i="quai.q1">Pourquoi des mises à jour en temps réel ?</dt>
-          <dd data-i="quai.a1">Un shunter qui déplace une remorque doit le savoir au moment où la tâche est créée, pas dans cinq minutes. Chaque changement est envoyé immédiatement à tous les écrans concernés (SignalR).</dd>
+          <dd data-i="quai.a1">Un shunter qui déplace une remorque doit le savoir au moment où la tâche est créée. Plutôt que d'interroger le serveur toutes les quelques secondes, l'API ASP.NET Core pousse chaque changement avec SignalR à tous les écrans concernés.</dd>
           <dt data-i="quai.q2">Pourquoi une base de données relationnelle ?</dt>
           <dd data-i="quai.a2">Portes, remorques et tâches sont reliées entre elles. PostgreSQL garantit la cohérence de ces liens, ce qui rend les rapports fiables.</dd>
           <dt data-i="quai.q3">Qui voit quoi ?</dt>
-          <dd data-i="quai.a3">Chaque rôle n'accède qu'à ce dont il a besoin. Les sessions expirent et peuvent être révoquées, et les mots de passe sont stockés de façon sécurisée.</dd>
+          <dd data-i="quai.a3">Contrôle d'accès par rôle, jetons JWT de courte durée et jetons de rafraîchissement enregistrés en base pour pouvoir les révoquer. Les mots de passe sont hachés avec BCrypt.</dd>
         </dl>
 
         <div class="tags">
@@ -219,10 +219,10 @@
     <div class="wrap">
       <h2 data-i="skills.title">Compétences</h2>
       <div class="grid2">
-        <div class="card"><h4 data-i="skills.a.t">Analyse et processus</h4><p data-i="skills.a.d">Cueillette et reformulation des besoins, cartographie des processus, spécifications fonctionnelles, diagrammes de flux.</p></div>
-        <div class="card"><h4 data-i="skills.c.t">Données</h4><p data-i="skills.c.d">SQL (PostgreSQL, SQL Server), modélisation, importation et migration de données, validation et rapports.</p></div>
-        <div class="card"><h4 data-i="skills.e.t">Support et documentation</h4><p data-i="skills.e.d">Diagnostic de problèmes à partir des données et des journaux, guides utilisateur, communication avec des équipes non techniques en français, espagnol et anglais.</p></div>
-        <div class="card"><h4 data-i="skills.b.t">Technologies</h4><p data-i="skills.b.d">C#, .NET, API REST, React, TypeScript, Git, Docker, Vercel, Supabase. Assistants IA (Claude, Codex) au quotidien.</p></div>
+        <div class="card"><h4 data-i="skills.b.t">Développement</h4><p data-i="skills.b.d">C# / .NET 8, ASP.NET Core, Entity Framework Core, API REST, SignalR, React, TypeScript, tests et intégration continue (GitHub Actions), Docker. Assistants IA (Claude, Codex) au quotidien.</p></div>
+        <div class="card"><h4 data-i="skills.c.t">Données</h4><p data-i="skills.c.d">SQL (PostgreSQL, SQL Server), modélisation relationnelle, importation et migration de données, sécurité par ligne (RLS), rapports.</p></div>
+        <div class="card"><h4 data-i="skills.e.t">Support applicatif</h4><p data-i="skills.e.d">Diagnostic à partir des journaux, des requêtes SQL et du code, correction de bogues, guides utilisateur, communication en français, espagnol et anglais.</p></div>
+        <div class="card"><h4 data-i="skills.a.t">Analyse</h4><p data-i="skills.a.d">Cueillette des besoins, cartographie des processus, spécifications fonctionnelles, déploiement (Vercel, Render, Supabase).</p></div>
       </div>
     </div>
   </section>
@@ -267,24 +267,24 @@
 const T = {
   en: {
     "nav.projects":"Projects","nav.skills":"Skills","nav.path":"Background","nav.contact":"Contact",
-    "hero.title":"Systems Analyst · Application and ERP Support",
-    "hero.lead":"I understand a process before choosing the tool. Since 2022 I have worked in logistics operations in Québec (receiving, warehousing, yard and delivery). I analyze user needs, structure data and put in place systems that make information reliable and traceable.",
+    "hero.title":"Junior Software Developer · Application Support",
+    "hero.lead":"I design and build applications with C# / .NET, React and SQL, and I fix problems once they are in production. Since 2022 I have worked in logistics operations in Québec, so I understand the process before I write the code.",
     "facts.loc":"Saint-Antonin (Rivière-du-Loup), Québec","facts.permit":"Open work permit","facts.langs":"Français · Español · English",
     "hero.cta":"View projects","proj.title":"Projects",
     "quai.badge":"Live · public demo","quai.sub":"Real-time web platform for dock and yard coordination.",
     "common.problem":"Context","common.work":"What I did",
     "quai.problem":"In a 20-door warehouse, door assignments, shunter trailer moves and diesel requests were coordinated by radio and on paper. Information arrived late, got lost at shift handover, and there was no history to explain a delay.",
     "quai.work":"<li>Observed the real process on the floor and identified where information was lost</li><li>Needs analysis by role: coordinator, shunter, administrator</li><li>Data model: doors, trailers, yard, tasks, shift handover</li><li>Traceability: activity log and PDF and Excel reports for follow-up</li><li>Role-based access, usable on a phone even with an unstable connection</li>",
-    "quai.q1":"Why real-time updates?","quai.a1":"A shunter moving a trailer needs to know the moment the task is created, not five minutes later. Every change is sent immediately to every screen concerned (SignalR).",
+    "quai.q1":"Why real-time updates?","quai.a1":"A shunter moving a trailer needs to know the moment the task is created. Instead of polling the server every few seconds, the ASP.NET Core API pushes each change through SignalR to every screen concerned.",
     "quai.q2":"Why a relational database?","quai.a2":"Doors, trailers and tasks are linked to each other. PostgreSQL keeps those links consistent, which makes the reports reliable.",
-    "quai.q3":"Who sees what?","quai.a3":"Each role only accesses what it needs. Sessions expire and can be revoked, and passwords are stored securely.",
+    "quai.q3":"Who sees what?","quai.a3":"Role-based access control, short-lived JWT access tokens and refresh tokens stored in the database so they can be revoked. Passwords are hashed with BCrypt.",
     "quai.demo":"Live demo →","quai.code":"Source code →","quai.note":"Demo credentials are in the repository README.",
     "miche.badge":"Used daily","miche.sub":"Study platform for medical licensing exam preparation.",
     "miche.problem":"A physician was preparing her exams with separate Excel files, Word documents and question banks. She wrote down her mistakes, but it was hard to know which topics to review first and when.",
     "miche.work":"<li>Active study method: the student logs each mistake by topic</li><li>Priority rules: topics come back based on how often they were missed and how long ago</li><li>Spaced repetition and push-notification reminders</li><li>PostgreSQL data model, row-level security (RLS) and admin / user roles</li>",
     "miche.note":"Private code (contains personal data), available on request.",
-    "skills.title":"Skills","skills.a.t":"Analysis and processes","skills.a.d":"Gathering and restating requirements, process mapping, functional specifications, flow diagrams.","skills.e.t":"Support and documentation","skills.e.d":"Troubleshooting from data and logs, user guides, communicating with non-technical teams in French, Spanish and English.",
-    "skills.b.t":"Technologies","skills.b.d":"C#, .NET, REST APIs, React, TypeScript, Git, Docker, Vercel, Supabase. AI assistants (Claude, Codex) every day.","skills.c.t":"Data","skills.c.d":"SQL (PostgreSQL, SQL Server), data modelling, data import and migration, validation and reporting.",
+    "skills.title":"Skills","skills.a.t":"Analysis","skills.a.d":"Requirements gathering, process mapping, functional specifications, deployment (Vercel, Render, Supabase).","skills.e.t":"Application support","skills.e.d":"Troubleshooting from logs, SQL queries and code, bug fixing, user guides, communication in French, Spanish and English.",
+    "skills.b.t":"Development","skills.b.d":"C# / .NET 8, ASP.NET Core, Entity Framework Core, REST APIs, SignalR, React, TypeScript, testing and continuous integration (GitHub Actions), Docker. AI assistants (Claude, Codex) every day.","skills.c.t":"Data","skills.c.d":"SQL (PostgreSQL, SQL Server), relational modelling, data import and migration, row-level security (RLS), reporting.",
     "path.title":"Background","path.1.when":"2022 – present","path.1.t":"Transport RDL — Logistics operations",
     "path.1.d":"Receiving, warehousing, yard trailer moves and deliveries. A full view of the operational chain, working in French every day.",
     "path.2.t":"Universidad Mariano Gálvez de Guatemala","path.2.d":"Computer Systems Engineering: full program of study completed (50 courses), degree not conferred.",
@@ -293,24 +293,24 @@ const T = {
   },
   es: {
     "nav.projects":"Proyectos","nav.skills":"Competencias","nav.path":"Trayectoria","nav.contact":"Contacto",
-    "hero.title":"Analista de sistemas · Soporte de aplicaciones y ERP",
-    "hero.lead":"Entiendo un proceso antes de elegir la herramienta. Desde 2022 trabajo en operaciones logísticas en Quebec (recepción, almacenaje, patio y entregas). Analizo las necesidades de los usuarios, estructuro los datos y pongo en marcha sistemas que hacen la información confiable y trazable.",
+    "hero.title":"Desarrollador de software junior · Soporte de aplicaciones",
+    "hero.lead":"Diseño y desarrollo aplicaciones con C# / .NET, React y SQL, y resuelvo los problemas cuando ya están en producción. Desde 2022 trabajo en operaciones logísticas en Quebec, así que entiendo el proceso antes de escribir el código.",
     "facts.loc":"Saint-Antonin (Rivière-du-Loup), Quebec","facts.permit":"Permiso de trabajo abierto","facts.langs":"Français · Español · English",
     "hero.cta":"Ver proyectos","proj.title":"Proyectos",
     "quai.badge":"En línea · demo pública","quai.sub":"Plataforma web de coordinación de muelles y patio en tiempo real.",
     "common.problem":"Contexto","common.work":"Lo que hice",
     "quai.problem":"En un almacén de 20 puertas, la asignación de puertas, los movimientos de remolques de los shunters y las solicitudes de diésel se coordinaban por radio y en papel. La información llegaba tarde, se perdía en el relevo de turno y no había historial para explicar un retraso.",
     "quai.work":"<li>Observación del proceso real en piso e identificación de dónde se perdía la información</li><li>Análisis de necesidades por rol: coordinador, shunter, administrador</li><li>Modelo de datos: puertas, remolques, patio, tareas, relevo de turno</li><li>Trazabilidad: registro de actividad y reportes en PDF y Excel para el seguimiento</li><li>Acceso por rol, usable desde el teléfono incluso con conexión inestable</li>",
-    "quai.q1":"¿Por qué actualizaciones en tiempo real?","quai.a1":"Un shunter que mueve un remolque necesita saberlo en el momento en que se crea la tarea, no cinco minutos después. Cada cambio se envía de inmediato a todas las pantallas involucradas (SignalR).",
+    "quai.q1":"¿Por qué actualizaciones en tiempo real?","quai.a1":"Un shunter que mueve un remolque necesita saberlo en el momento en que se crea la tarea. En lugar de consultar al servidor cada pocos segundos, la API en ASP.NET Core envía cada cambio con SignalR a todas las pantallas involucradas.",
     "quai.q2":"¿Por qué una base de datos relacional?","quai.a2":"Puertas, remolques y tareas están relacionados entre sí. PostgreSQL mantiene esas relaciones coherentes, lo que hace confiables los reportes.",
-    "quai.q3":"¿Quién ve qué?","quai.a3":"Cada rol accede solo a lo que necesita. Las sesiones expiran y se pueden revocar, y las contraseñas se guardan de forma segura.",
+    "quai.q3":"¿Quién ve qué?","quai.a3":"Control de acceso por rol, tokens JWT de corta duración y tokens de actualización guardados en la base para poder revocarlos. Las contraseñas se cifran con BCrypt.",
     "quai.demo":"Demo en línea →","quai.code":"Código fuente →","quai.note":"Los usuarios de demostración están en el README del repositorio.",
     "miche.badge":"Uso diario","miche.sub":"Plataforma de estudio para la preparación de exámenes médicos.",
     "miche.problem":"Una médica preparaba sus exámenes con archivos de Excel, documentos de Word y bancos de preguntas por separado. Anotaba sus errores, pero era difícil saber qué temas repasar primero y cuándo.",
     "miche.work":"<li>Método de estudio activo: la estudiante registra cada error por tema</li><li>Reglas de prioridad: los temas vuelven según la frecuencia de los errores y el tiempo transcurrido</li><li>Repetición espaciada y recordatorios por notificaciones push</li><li>Modelo de datos en PostgreSQL, seguridad por fila (RLS) y roles de administrador / usuario</li>",
     "miche.note":"Código privado (contiene datos personales), disponible a solicitud.",
-    "skills.title":"Competencias","skills.a.t":"Análisis y procesos","skills.a.d":"Levantamiento y reformulación de requisitos, mapeo de procesos, especificaciones funcionales, diagramas de flujo.","skills.e.t":"Soporte y documentación","skills.e.d":"Diagnóstico de problemas a partir de datos y registros, guías de usuario, comunicación con equipos no técnicos en francés, español e inglés.",
-    "skills.b.t":"Tecnologías","skills.b.d":"C#, .NET, API REST, React, TypeScript, Git, Docker, Vercel, Supabase. Asistentes de IA (Claude, Codex) a diario.","skills.c.t":"Datos","skills.c.d":"SQL (PostgreSQL, SQL Server), modelado, importación y migración de datos, validación y reportes.",
+    "skills.title":"Competencias","skills.a.t":"Análisis","skills.a.d":"Levantamiento de requisitos, mapeo de procesos, especificaciones funcionales, despliegue (Vercel, Render, Supabase).","skills.e.t":"Soporte de aplicaciones","skills.e.d":"Diagnóstico a partir de registros, consultas SQL y código, corrección de errores, guías de usuario, comunicación en francés, español e inglés.",
+    "skills.b.t":"Desarrollo","skills.b.d":"C# / .NET 8, ASP.NET Core, Entity Framework Core, APIs REST, SignalR, React, TypeScript, pruebas e integración continua (GitHub Actions), Docker. Asistentes de IA (Claude, Codex) a diario.","skills.c.t":"Datos","skills.c.d":"SQL (PostgreSQL, SQL Server), modelado relacional, importación y migración de datos, seguridad por fila (RLS), reportes.",
     "path.title":"Trayectoria","path.1.when":"2022 – actualidad","path.1.t":"Transport RDL — Operaciones logísticas",
     "path.1.d":"Recepción, almacenaje, movimiento de remolques en el patio y entregas. Visión completa de la cadena operativa, trabajando en francés a diario.",
     "path.2.t":"Universidad Mariano Gálvez de Guatemala","path.2.d":"Ingeniería en Sistemas: pensum completo (50 cursos), título no emitido.",
