@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jairon Herrera — Analyste systèmes d'information · Développeur .NET</title>
-<meta name="description" content="Analyste systèmes d'information et développeur .NET à Rivière-du-Loup, Québec. Connaissance terrain des opérations logistiques.">
+<title>Jairon Herrera — Analyste systèmes · Support applicatif et ERP</title>
+<meta name="description" content="Analyste systèmes, support applicatif et ERP. Connaissance terrain des opérations logistiques, trilingue français, espagnol et anglais.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -119,8 +119,8 @@
 <main id="top">
   <div class="wrap hero">
     <h1>Jairon Herrera</h1>
-    <div class="title" data-i="hero.title">Analyste systèmes d'information · Développeur .NET</div>
-    <p class="lead" data-i="hero.lead">Je conçois des applications qui répondent à des problèmes opérationnels concrets. Depuis 2022, je travaille dans les opérations logistiques au Québec (réception, entreposage, cour et livraison), ce qui me permet de comprendre un processus avant de l'informatiser.</p>
+    <div class="title" data-i="hero.title">Analyste systèmes · Support applicatif et ERP</div>
+    <p class="lead" data-i="hero.lead">Je comprends un processus avant de choisir l'outil. Depuis 2022, je travaille dans les opérations logistiques au Québec (réception, entreposage, cour et livraison). J'analyse les besoins des utilisateurs, je structure les données et je mets en place des systèmes qui rendent l'information fiable et traçable.</p>
     <div class="facts">
       <span><b data-i="facts.loc">Saint-Antonin (Rivière-du-Loup), Québec</b></span>
       <span><b data-i="facts.permit">Permis de travail ouvert</b></span>
@@ -151,27 +151,27 @@
         <div class="cols">
           <div>
             <h4 data-i="common.problem">Contexte</h4>
-            <p data-i="quai.problem">Dans un entrepôt, l'affectation des portes, les déplacements de remorques et les besoins en diesel se coordonnaient par radio et sur papier. L'information arrivait en retard et il n'y avait aucun historique fiable.</p>
+            <p data-i="quai.problem">Dans un entrepôt de 20 portes, l'affectation des portes, les déplacements de remorques par les shunters et les besoins en diesel se coordonnaient par radio et sur papier. L'information arrivait en retard, se perdait à la relève de quart et il n'y avait aucun historique pour expliquer un retard.</p>
           </div>
           <div>
             <h4 data-i="common.work">Ce que j'ai fait</h4>
             <ul class="list" data-i="quai.work">
+              <li>Observation du processus réel sur le terrain et repérage des pertes d'information</li>
               <li>Analyse des besoins par rôle : coordinateur, shunter, administrateur</li>
               <li>Modélisation des données : portes, remorques, cour, tâches, relève de quart</li>
-              <li>API ASP.NET Core 8 et mises à jour en temps réel avec SignalR</li>
-              <li>Application React installable (PWA) avec file d'attente hors ligne</li>
-              <li>Rapports PDF et Excel, journal d'activité</li>
+              <li>Traçabilité : journal d'activité et rapports PDF et Excel pour le suivi</li>
+              <li>Accès par rôle, utilisable sur téléphone, même avec une connexion instable</li>
             </ul>
           </div>
         </div>
 
         <dl class="decisions">
-          <dt data-i="quai.q1">Pourquoi SignalR plutôt que du polling ?</dt>
-          <dd data-i="quai.a1">Avec 20 portes et plusieurs shunters actifs, interroger le serveur toutes les quelques secondes gaspille des ressources et retarde les alertes. Le serveur pousse chaque changement dès qu'il est enregistré.</dd>
-          <dt data-i="quai.q2">Pourquoi PostgreSQL ?</dt>
-          <dd data-i="quai.a2">Les portes, remorques et tâches sont fortement reliées. Une base relationnelle garantit l'intégrité de ces liens et permet des requêtes fiables pour les rapports.</dd>
-          <dt data-i="quai.q3">Comment l'authentification fonctionne-t-elle ?</dt>
-          <dd data-i="quai.a3">Jetons JWT de courte durée, validés sans consulter la base, et jetons de rafraîchissement enregistrés en base pour pouvoir les révoquer. Les mots de passe sont hachés avec BCrypt et l'accès est contrôlé par rôle.</dd>
+          <dt data-i="quai.q1">Pourquoi des mises à jour en temps réel ?</dt>
+          <dd data-i="quai.a1">Un shunter qui déplace une remorque doit le savoir au moment où la tâche est créée, pas dans cinq minutes. Chaque changement est envoyé immédiatement à tous les écrans concernés (SignalR).</dd>
+          <dt data-i="quai.q2">Pourquoi une base de données relationnelle ?</dt>
+          <dd data-i="quai.a2">Portes, remorques et tâches sont reliées entre elles. PostgreSQL garantit la cohérence de ces liens, ce qui rend les rapports fiables.</dd>
+          <dt data-i="quai.q3">Qui voit quoi ?</dt>
+          <dd data-i="quai.a3">Chaque rôle n'accède qu'à ce dont il a besoin. Les sessions expirent et peuvent être révoquées, et les mots de passe sont stockés de façon sécurisée.</dd>
         </dl>
 
         <div class="tags">
@@ -220,10 +220,10 @@
     <div class="wrap">
       <h2 data-i="skills.title">Compétences</h2>
       <div class="grid2">
-        <div class="card"><h4 data-i="skills.a.t">Analyse</h4><p data-i="skills.a.d">Cueillette et reformulation des besoins, spécifications fonctionnelles, diagrammes de flux et d'architecture, documentation pour le transfert de connaissances.</p></div>
-        <div class="card"><h4 data-i="skills.b.t">Développement</h4><p>C#, .NET 8, ASP.NET Core, Entity Framework Core, SignalR, API REST, React, TypeScript</p></div>
-        <div class="card"><h4 data-i="skills.c.t">Données</h4><p data-i="skills.c.d">PostgreSQL, SQL Server, SQLite, modélisation, importation et migration de données.</p></div>
-        <div class="card"><h4 data-i="skills.d.t">Outils et déploiement</h4><p data-i="skills.d.d">Git, GitHub Actions, Docker, Vercel, Render, Supabase. Assistants IA (Claude, Codex) pour accélérer le développement.</p></div>
+        <div class="card"><h4 data-i="skills.a.t">Analyse et processus</h4><p data-i="skills.a.d">Cueillette et reformulation des besoins, cartographie des processus, spécifications fonctionnelles, diagrammes de flux.</p></div>
+        <div class="card"><h4 data-i="skills.c.t">Données</h4><p data-i="skills.c.d">SQL (PostgreSQL, SQL Server), modélisation, importation et migration de données, validation et rapports.</p></div>
+        <div class="card"><h4 data-i="skills.e.t">Support et documentation</h4><p data-i="skills.e.d">Diagnostic de problèmes à partir des données et des journaux, guides utilisateur, communication avec des équipes non techniques en français, espagnol et anglais.</p></div>
+        <div class="card"><h4 data-i="skills.b.t">Technologies</h4><p data-i="skills.b.d">C#, .NET, API REST, React, TypeScript, Git, Docker, Vercel, Supabase. Assistants IA (Claude, Codex) au quotidien.</p></div>
       </div>
     </div>
   </section>
@@ -268,25 +268,24 @@
 const T = {
   en: {
     "nav.projects":"Projects","nav.skills":"Skills","nav.path":"Background","nav.contact":"Contact",
-    "hero.title":"Information Systems Analyst · .NET Developer",
-    "hero.lead":"I build applications that solve concrete operational problems. Since 2022 I have worked in logistics operations in Québec (receiving, warehousing, yard and delivery), which lets me understand a process before turning it into software.",
+    "hero.title":"Systems Analyst · Application and ERP Support",
+    "hero.lead":"I understand a process before choosing the tool. Since 2022 I have worked in logistics operations in Québec (receiving, warehousing, yard and delivery). I analyze user needs, structure data and put in place systems that make information reliable and traceable.",
     "facts.loc":"Saint-Antonin (Rivière-du-Loup), Québec","facts.permit":"Open work permit","facts.langs":"Français · Español · English",
     "hero.cta":"View projects","proj.title":"Projects",
     "quai.badge":"Live · public demo","quai.sub":"Real-time web platform for dock and yard coordination.",
     "common.problem":"Context","common.work":"What I did",
-    "quai.problem":"In a warehouse, door assignments, trailer moves and diesel requests were coordinated by radio and on paper. Information arrived late and there was no reliable history.",
-    "quai.work":"<li>Needs analysis by role: coordinator, shunter, administrator</li><li>Data model: doors, trailers, yard, tasks, shift handover</li><li>ASP.NET Core 8 API with real-time updates through SignalR</li><li>Installable React app (PWA) with an offline queue</li><li>PDF and Excel reports, activity log</li>",
-    "quai.q1":"Why SignalR instead of polling?","quai.a1":"With 20 doors and several active shunters, asking the server every few seconds wastes resources and delays alerts. The server pushes each change as soon as it is saved.",
-    "quai.q2":"Why PostgreSQL?","quai.a2":"Doors, trailers and tasks are tightly related. A relational database guarantees the integrity of those links and supports reliable reporting queries.",
-    "quai.q3":"How does authentication work?","quai.a3":"Short-lived JWT access tokens validated without a database lookup, and refresh tokens stored in the database so they can be revoked. Passwords are hashed with BCrypt and access is role-based.",
+    "quai.problem":"In a 20-door warehouse, door assignments, shunter trailer moves and diesel requests were coordinated by radio and on paper. Information arrived late, got lost at shift handover, and there was no history to explain a delay.",
+    "quai.work":"<li>Observed the real process on the floor and identified where information was lost</li><li>Needs analysis by role: coordinator, shunter, administrator</li><li>Data model: doors, trailers, yard, tasks, shift handover</li><li>Traceability: activity log and PDF and Excel reports for follow-up</li><li>Role-based access, usable on a phone even with an unstable connection</li>",
+    "quai.q1":"Why real-time updates?","quai.a1":"A shunter moving a trailer needs to know the moment the task is created, not five minutes later. Every change is sent immediately to every screen concerned (SignalR).",
+    "quai.q2":"Why a relational database?","quai.a2":"Doors, trailers and tasks are linked to each other. PostgreSQL keeps those links consistent, which makes the reports reliable.",
+    "quai.q3":"Who sees what?","quai.a3":"Each role only accesses what it needs. Sessions expire and can be revoked, and passwords are stored securely.",
     "quai.demo":"Live demo →","quai.code":"Source code →","quai.note":"Demo credentials are in the repository README.",
     "miche.badge":"Used daily","miche.sub":"Study platform for medical licensing exam preparation.",
     "miche.problem":"A physician was preparing her exams with separate Excel files, Word documents and question banks. It was hard to know which topics to review and when.",
     "miche.work":"<li>Importer that parses question-bank text and structures it (200+ real cases migrated)</li><li>Automatic rules in PostgreSQL: each topic's priority is computed on its own</li><li>Row-level security (RLS) and admin / user roles</li><li>Spaced repetition and push-notification reminders</li><li>Interface in French, English and Spanish</li>",
     "miche.note":"Private code (contains personal data), available on request.",
-    "skills.title":"Skills","skills.a.t":"Analysis","skills.a.d":"Gathering and restating requirements, functional specifications, flow and architecture diagrams, documentation for knowledge transfer.",
-    "skills.b.t":"Development","skills.c.t":"Data","skills.c.d":"PostgreSQL, SQL Server, SQLite, data modelling, data import and migration.",
-    "skills.d.t":"Tools and deployment","skills.d.d":"Git, GitHub Actions, Docker, Vercel, Render, Supabase. AI assistants (Claude, Codex) to speed up development.",
+    "skills.title":"Skills","skills.a.t":"Analysis and processes","skills.a.d":"Gathering and restating requirements, process mapping, functional specifications, flow diagrams.","skills.e.t":"Support and documentation","skills.e.d":"Troubleshooting from data and logs, user guides, communicating with non-technical teams in French, Spanish and English.",
+    "skills.b.t":"Technologies","skills.b.d":"C#, .NET, REST APIs, React, TypeScript, Git, Docker, Vercel, Supabase. AI assistants (Claude, Codex) every day.","skills.c.t":"Data","skills.c.d":"SQL (PostgreSQL, SQL Server), data modelling, data import and migration, validation and reporting.",
     "path.title":"Background","path.1.when":"2022 – present","path.1.t":"Transport RDL — Logistics operations",
     "path.1.d":"Receiving, warehousing, yard trailer moves and deliveries. A full view of the operational chain, working in French every day.",
     "path.2.t":"Universidad Mariano Gálvez de Guatemala","path.2.d":"Computer Systems Engineering: full program of study completed (50 courses), degree not conferred.",
@@ -295,25 +294,24 @@ const T = {
   },
   es: {
     "nav.projects":"Proyectos","nav.skills":"Competencias","nav.path":"Trayectoria","nav.contact":"Contacto",
-    "hero.title":"Analista de sistemas de información · Desarrollador .NET",
-    "hero.lead":"Diseño aplicaciones que resuelven problemas operativos concretos. Desde 2022 trabajo en operaciones logísticas en Quebec (recepción, almacenaje, patio y entregas), lo que me permite entender un proceso antes de llevarlo al software.",
+    "hero.title":"Analista de sistemas · Soporte de aplicaciones y ERP",
+    "hero.lead":"Entiendo un proceso antes de elegir la herramienta. Desde 2022 trabajo en operaciones logísticas en Quebec (recepción, almacenaje, patio y entregas). Analizo las necesidades de los usuarios, estructuro los datos y pongo en marcha sistemas que hacen la información confiable y trazable.",
     "facts.loc":"Saint-Antonin (Rivière-du-Loup), Quebec","facts.permit":"Permiso de trabajo abierto","facts.langs":"Français · Español · English",
     "hero.cta":"Ver proyectos","proj.title":"Proyectos",
     "quai.badge":"En línea · demo pública","quai.sub":"Plataforma web de coordinación de muelles y patio en tiempo real.",
     "common.problem":"Contexto","common.work":"Lo que hice",
-    "quai.problem":"En un almacén, la asignación de puertas, los movimientos de remolques y las solicitudes de diésel se coordinaban por radio y en papel. La información llegaba tarde y no había un historial confiable.",
-    "quai.work":"<li>Análisis de necesidades por rol: coordinador, shunter, administrador</li><li>Modelo de datos: puertas, remolques, patio, tareas, relevo de turno</li><li>API en ASP.NET Core 8 con actualizaciones en tiempo real mediante SignalR</li><li>App React instalable (PWA) con cola sin conexión</li><li>Reportes en PDF y Excel, registro de actividad</li>",
-    "quai.q1":"¿Por qué SignalR y no polling?","quai.a1":"Con 20 puertas y varios shunters activos, consultar al servidor cada pocos segundos desperdicia recursos y retrasa las alertas. El servidor envía cada cambio en cuanto se guarda.",
-    "quai.q2":"¿Por qué PostgreSQL?","quai.a2":"Puertas, remolques y tareas están muy relacionados. Una base relacional garantiza la integridad de esas relaciones y permite consultas confiables para los reportes.",
-    "quai.q3":"¿Cómo funciona la autenticación?","quai.a3":"Tokens JWT de corta duración que se validan sin consultar la base, y tokens de actualización guardados en la base para poder revocarlos. Las contraseñas se cifran con BCrypt y el acceso se controla por rol.",
+    "quai.problem":"En un almacén de 20 puertas, la asignación de puertas, los movimientos de remolques de los shunters y las solicitudes de diésel se coordinaban por radio y en papel. La información llegaba tarde, se perdía en el relevo de turno y no había historial para explicar un retraso.",
+    "quai.work":"<li>Observación del proceso real en piso e identificación de dónde se perdía la información</li><li>Análisis de necesidades por rol: coordinador, shunter, administrador</li><li>Modelo de datos: puertas, remolques, patio, tareas, relevo de turno</li><li>Trazabilidad: registro de actividad y reportes en PDF y Excel para el seguimiento</li><li>Acceso por rol, usable desde el teléfono incluso con conexión inestable</li>",
+    "quai.q1":"¿Por qué actualizaciones en tiempo real?","quai.a1":"Un shunter que mueve un remolque necesita saberlo en el momento en que se crea la tarea, no cinco minutos después. Cada cambio se envía de inmediato a todas las pantallas involucradas (SignalR).",
+    "quai.q2":"¿Por qué una base de datos relacional?","quai.a2":"Puertas, remolques y tareas están relacionados entre sí. PostgreSQL mantiene esas relaciones coherentes, lo que hace confiables los reportes.",
+    "quai.q3":"¿Quién ve qué?","quai.a3":"Cada rol accede solo a lo que necesita. Las sesiones expiran y se pueden revocar, y las contraseñas se guardan de forma segura.",
     "quai.demo":"Demo en línea →","quai.code":"Código fuente →","quai.note":"Los usuarios de demostración están en el README del repositorio.",
     "miche.badge":"Uso diario","miche.sub":"Plataforma de estudio para la preparación de exámenes médicos.",
     "miche.problem":"Una médica preparaba sus exámenes con archivos de Excel, documentos de Word y bancos de preguntas por separado. Era difícil saber qué temas repasar y cuándo.",
     "miche.work":"<li>Importador que analiza el texto de un banco de preguntas y lo estructura (más de 200 casos reales migrados)</li><li>Reglas automáticas en PostgreSQL: la prioridad de cada tema se calcula sola</li><li>Seguridad por fila (RLS) y roles de administrador / usuario</li><li>Repetición espaciada y recordatorios por notificaciones push</li><li>Interfaz en francés, inglés y español</li>",
     "miche.note":"Código privado (contiene datos personales), disponible a solicitud.",
-    "skills.title":"Competencias","skills.a.t":"Análisis","skills.a.d":"Levantamiento y reformulación de requisitos, especificaciones funcionales, diagramas de flujo y de arquitectura, documentación para la transferencia de conocimiento.",
-    "skills.b.t":"Desarrollo","skills.c.t":"Datos","skills.c.d":"PostgreSQL, SQL Server, SQLite, modelado, importación y migración de datos.",
-    "skills.d.t":"Herramientas y despliegue","skills.d.d":"Git, GitHub Actions, Docker, Vercel, Render, Supabase. Asistentes de IA (Claude, Codex) para acelerar el desarrollo.",
+    "skills.title":"Competencias","skills.a.t":"Análisis y procesos","skills.a.d":"Levantamiento y reformulación de requisitos, mapeo de procesos, especificaciones funcionales, diagramas de flujo.","skills.e.t":"Soporte y documentación","skills.e.d":"Diagnóstico de problemas a partir de datos y registros, guías de usuario, comunicación con equipos no técnicos en francés, español e inglés.",
+    "skills.b.t":"Tecnologías","skills.b.d":"C#, .NET, API REST, React, TypeScript, Git, Docker, Vercel, Supabase. Asistentes de IA (Claude, Codex) a diario.","skills.c.t":"Datos","skills.c.d":"SQL (PostgreSQL, SQL Server), modelado, importación y migración de datos, validación y reportes.",
     "path.title":"Trayectoria","path.1.when":"2022 – actualidad","path.1.t":"Transport RDL — Operaciones logísticas",
     "path.1.d":"Recepción, almacenaje, movimiento de remolques en el patio y entregas. Visión completa de la cadena operativa, trabajando en francés a diario.",
     "path.2.t":"Universidad Mariano Gálvez de Guatemala","path.2.d":"Ingeniería en Sistemas: pensum completo (50 cursos), título no emitido.",
